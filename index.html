@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بحبك يا Ahmed ❤️</title>
+    <link rel="iconef="">
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Hearts Rain -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Loader -->
+    <div id="loader-screen">
+      <div
+        style="
+          position: relative;
+          width: 100px;
+          height: 100px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div class="loader-ring"></div>
+        <div class="loader-heart"></div>
+      </div>
+      <div id="loader-text">جاري التحميل...</div>
+    </div>
+
+    <!-- Login -->
+    <div id="login-screen">
+      <div class="hearts-container"></div>
+      <div class="login-card">
+        <div class="couple-photos">
+          <div class="photo-frame">👩</div>
+          <div class="heart-connector">❤️</div>
+          <div class="photo-frame">👨</div>
+        </div>
+        <div class="login-title">أهلاً يا روحي 💕</div>
+        <div class="login-subtitle">ادخل كلمة السر للدخول</div>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="passInput"
+            placeholder="love"
+            autocomplete="off"
+          />
+        </div>
+        <button class="login-btn" onclick="checkPassword()">✨ ادخل ✨</button>
+        <div class="error-msg" id="errorMsg">❌ كلمة السر غلط، حاول تاني</div>
+      </div>
+    </div>
+
+    <!-- Main Page -->
+    <div id="main-page">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="hero-title">بحبك أنا يا Ahmed ❤️</div>
+        <div class="hero-date">
+          من يوم <span>26/8/2024 </span> 💍<br />
+          وأنت نور حياتي
+        </div>
+      </section>
+
+      <!-- Duration Card -->
+      <div class="section">
+        <div class="duration-card">
+          <h2>⏰ قد إيه بنيا بعض</h2>
+          <div class="duration-numbers">
+            <div class="num-box big">
+              <div class="num" id="yearsNum">6</div>
+              <div class="lbl">سنين</div>
+            </div>
+            <div class="num-box">
+              <div class="num" id="monthsNum">11</div>
+              <div class="lbl">شهور</div>
+            </div>
+            <div class="num-box">
+              <div class="num" id="daysNum">9</div>
+              <div class="lbl">أيام</div>
+            </div>
+            <div class="num-box">
+              <div class="num" id="hoursNum">0</div>
+              <div class="lbl">ساعات</div>
+            </div>
+            <div class="num-box">
+              <div class="num" id="minsNum">0</div>
+              <div class="lbl">دقايق</div>
+            </div>
+            <div class="num-box">
+              <div class="num" id="secsNum">0</div>
+              <div class="lbl">ثواني</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Romantic Buttons -->
+      <div class="romantic-btns">
+        <button
+          class="romantic-btn"
+          onclick="showToast('💕أنت أول حبيب وأخر حبيب ومسك الختام')"
+        >
+          بحبك
+        </button>
+        <button
+          class="romantic-btn"
+          onclick="showToast('بموت فيكي والله العظيم 🌹')"
+        >
+          بموت فيكي
+        </button>
+        <button class="romantic-btn" onclick="showToast('بعشقك لآخر نفس 💞')">
+          بعشقك
+        </button>
+      </div>
+
+      <!-- Love Cards -->
+      <div class="cards-section">
+        <h2>دوسي على الكروت 💌</h2>
+        <div class="cards-grid">
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-front">❤️</div>
+              <div class="card-back">أنت أول حبيب وأخر حبيب ومسك الختام</div>
+            </div>
+          </div>
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-front">❤️</div>
+              <div class="card-back">دمت لي شيء جميلا لا ينتهي</div>
+            </div>
+          </div>
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-front">❤️</div>
+              <div class="card-back">ڪل نواحي قلبي مُغرمة " بــحضره جنابك</div>
+            </div>
+          </div>
+          <div class="love-card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+              <div class="card-front">💖</div>
+              <div class="card-back">جعلتك في ودائع الله أينما حلت خطاك</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div class="photos-section">
+        <h2>ذكرياتنا الحلوة ❤</h2>
+        <div id="photosSliderWrap">
+          <div class="photos-grid" id="photosGrid">
+            <div class="photo-card active-slide">
+              <img
+                class="photo-img"
+                src="MA (8).jpeg"
+                alt="ذكرى 1"
+              />
+              <div class="photo-caption">دي اول مره جيه اسكندرية فيها كان 15\10\2024
+              </div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="o.jpeg"
+                alt="ذكرى 2"
+              />
+              <div class="photo-caption">اول خروجة لينا سوا واحنا مخطوبين♥️🤭6\5\2025</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (1).jpeg"
+                alt="ذكرى 3"
+              />
+              <div class="photo-caption">ستبقي في عيوني أجمل ما ارى
+وستبقي في روحي اغلى ما
+أملكه 11\2\2026</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (6).jpeg"
+                alt="ذكرى 4"
+              />
+              <div class="photo-caption">حجز كتب الكتاب علشان ابقي حرم أحمد أشرف رسمي🙈♥️</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (5).jpeg"
+                alt="ذكرى 5"
+              />
+              <div class="photo-caption">وجودك في حياتي هو أجمل صدفة كتبتها الأقدار.💕</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (4).jpeg"
+                alt="ذكرى 6"
+              />
+              <div class="photo-caption">14\2\2026أنت الطمأنينة التي أعود إليها كلما تعبت💕</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (7).jpeg"
+                alt="ذكرى 7"
+              />
+              <div class="photo-caption">في عينيك وطن، وفي قربك سلام.💖14\2\2026</div>
+            </div>
+            <div class="photo-card">
+              <img
+                class="photo-img"
+                src="MA (2).jpeg"
+                alt="ذكرى 8"
+              />
+              <div class="photo-caption"> ستبقى في عيوني أجمل ما أرى، وستبقى في روحي أغلى ما أملك.💕14\2\2026 </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Final -->
+      <div class="final-section">
+        <button class="final-btn" onclick="openModal()">💌 رسالتي ليكي</button>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+      <div class="modal-box">
+        <h2>💌 رسالة من القلب</h2>
+        <div class="modal-text">
+         إلى زوجي وحبيبي…
+
+يمكن الحياة لفّت بينا كتير، وعدّت بينا أيام حلوة وأيام صعبة، وبعدنا ورجعنا…
+لكن الحقيقة اللي عمري ما قدرت أغيرها إن قلبي دايمًا ليك.
+أنت زوجي وحبيبي وصحبي وسندي الي عمره ما مال والراجل الي بتحمي فيه من الدنيا ونسي وناسي.…
+
+أنا بحبك وبحب كل تفصليه فيك وبحب ملامحك وعيونك وكل حاجه فيك مميزة
+
+وجودك في حياتي نعمة كبيرة،
+وأنا كل يوم بحمد ربنا إنك نصيبي وأن بعد كل ده ربنا رضاني وعوضني بيك انت العوض الحلو الي في حياتي وأحن وأطيب راجل في العالم
+بحبك يا عيون وروح ميمونة
+        </div>
+        <div
+          style="
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 4px;
+          "
+        >
+          <button class="modal-close" onclick="closeModal()">
+            💕 أنا كمان بحبك
+          </button>
+          <button
+            class="modal-close"
+            onclick="closeModal()"
+            style="
+              background: rgba(255, 255, 255, 0.06);
+              border-color: rgba(255, 255, 255, 0.25);
+              color: rgba(255, 255, 255, 0.7);
+            "
+          >
+            ✕ إغلاق
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div
+      id="toast"
+      style="
+        position: fixed;
+        bottom: 80px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: rgba(233, 30, 140, 0.9);
+        backdrop-filter: blur(10px);
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        white-space: nowrap;
+        z-index: 2000;
+        opacity: 0;
+        transition: all 0.4s;
+        box-shadow: 0 8px 32px rgba(233, 30, 140, 0.4);
+      "
+    ></div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+      <source src="5213341762_tk.mp3" type="audio/mpeg" />
+    </audio>
+
+    <div
+      class="audio-player"
+      id="audioPlayer"
+      onclick="toggleMusic()"
+      style="display: none"
+    >
+      <span class="audio-icon" id="audioIcon">🎵</span>
+      <span class="audio-label" id="audioLabel">موسيقى رومانسية</span>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
